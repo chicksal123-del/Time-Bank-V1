@@ -1,0 +1,100 @@
+﻿@page
+@model Time_Bank_V1.Pages.DashboardModel
+@{
+    <div class="d-flex align-items-center mb-4 p-3 bg-light border rounded">
+        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px; font-weight: bold;">
+            JD
+        </div>
+        <div class="flex-grow-1">
+            <h4 class="mb-0">Welcome back, Jane Doe</h4>
+            <small class="text-muted">Member since Jan 2026 &middot; Gainesville, FL <span class="badge bg-primary ms-1">GCO</span></small>
+        </div>
+        <a asp-page="/Profile/Edit" class="btn btn-sm btn-outline-success">Update Profile</a>
+    </div>
+
+    <div class="row mb-4 text-center">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 bg-light">
+                <div class="card-body">
+                    <h2 class="text-success mb-0">14.5</h2>
+                    <small class="text-muted">Hour Balance</small>
+                    <div class="text-success" style="font-size: 0.8rem;">&uarr; +3.0 this month</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 bg-light">
+                <div class="card-body">
+                    <h2 class="mb-0">3</h2>
+                    <small class="text-muted">Active Matches</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 bg-light border-warning">
+                <div class="card-body">
+                    <h2 class="text-warning mb-0">2</h2>
+                    <small class="text-muted">Pending Confirmations</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 bg-light">
+                <div class="card-body">
+                    <h2 class="mb-0">5</h2>
+                    <small class="text-muted">My Open Offers</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-warning shadow-sm" role="alert">
+        <strong>Action needed:</strong> 2 services are awaiting your confirmation. <a href="#" class="alert-link">Review now &rarr;</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5 class="mb-3">Recent Activity</h5>
+            <div class="card shadow-sm mb-4">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Lawn mowing &mdash; 2 hrs logged</h6>
+                            <small class="text-muted">GCO &middot; Apr 1, 2026</small>
+                        </div>
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Tax assistance &mdash; 3 hrs</h6>
+                            <small class="text-muted">AARP Alachua &middot; Mar 28, 2026</small>
+                        </div>
+                        <span class="badge bg-success">Confirmed</span>
+                    </li>
+                </ul>
+                <div class="card-footer bg-white border-top-0">
+                    <a asp-page="/Account/Balance" class="text-success text-decoration-none small fw-bold">View all transactions &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h5 class="mb-3">Requests Matching Your Skills</h5>
+            <div class="card shadow-sm mb-3">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h6 class="card-title mb-0">Grocery run for a neighbor</h6>
+                            <small class="text-muted">1 hr &middot; Elder care</small>
+                        </div>
+                        <span class="badge bg-danger">Urgent</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-2">
+                        <button class="btn btn-sm btn-success">Offer help</button>
+                        <button class="btn btn-sm btn-outline-secondary">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

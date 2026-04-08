@@ -1,0 +1,168 @@
+﻿@page
+@model Time_Bank_V1.Pages.Profile.IndexModel
+@{
+    ViewData["Title"] = "Profile & Settings";
+}
+
+<form method="post">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Profile & settings</h2>
+            <p class="text-muted">Manage your personal information and availability</p>
+        </div>
+        <button type="submit" class="btn btn-success">Save all changes</button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success shadow-sm">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm bg-light mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3 border-bottom pb-2 text-uppercase fw-bold small text-muted">Personal information</h5>
+                    
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; font-size: 1.2rem; font-weight: bold;">
+                            JD
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Change photo</button>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Input.FirstName" class="form-label fw-bold">First name <span class="text-danger">*</span></label>
+                            <input asp-for="Input.FirstName" class="form-control" />
+                            <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.LastName" class="form-label fw-bold">Last name <span class="text-danger">*</span></label>
+                            <input asp-for="Input.LastName" class="form-control" />
+                            <span asp-validation-for="Input.LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-bold">Email address <span class="text-danger">*</span></label>
+                        <input asp-for="Input.Email" class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.PhoneNumber" class="form-label fw-bold">Phone number</label>
+                        <input asp-for="Input.PhoneNumber" class="form-control" />
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Input.City" class="form-label fw-bold">City <span class="text-danger">*</span></label>
+                            <input asp-for="Input.City" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.ZipCode" class="form-label fw-bold">ZIP code <span class="text-danger">*</span></label>
+                            <input asp-for="Input.ZipCode" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="Input.PreferredLanguage" class="form-label fw-bold">Preferred language <span class="text-danger">*</span></label>
+                        <select asp-for="Input.PreferredLanguage" class="form-select">
+                            <option value="English">English</option>
+                            <option value="Español">Español</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm bg-light mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3 border-bottom pb-2 text-uppercase fw-bold small text-muted">My skills</h5>
+                    
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-light px-0 d-flex justify-content-between align-items-center border-bottom">
+                            <div>
+                                <h6 class="mb-0">Tax preparation</h6>
+                                <small class="text-muted">Education &rarr; Tax prep</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                        </li>
+                        <li class="list-group-item bg-light px-0 d-flex justify-content-between align-items-center border-bottom">
+                            <div>
+                                <h6 class="mb-0">Smartphone setup</h6>
+                                <small class="text-muted">Technology &rarr; Device help</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                        </li>
+                    </ul>
+                    
+                    <button type="button" class="btn btn-sm btn-success">+ Add skill</button>
+                </div>
+            </div>
+
+            <div class="card shadow-sm bg-light mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-2 border-bottom pb-2 text-uppercase fw-bold small text-muted">Availability</h5>
+                    <p class="small text-muted mb-3">Select the times you're generally available to provide services</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-borderless text-center align-middle mb-0" style="font-size: 0.85rem;">
+                            <thead>
+                                <tr class="text-muted">
+                                    <th class="text-end pe-3"></th>
+                                    <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-end fw-bold text-muted pe-3">Morning</td>
+                                    @for (int i = 0; i < 7; i++) {
+                                        <td><input asp-for="Input.MorningAvailability[i]" type="checkbox" class="form-check-input border-secondary" /></td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td class="text-end fw-bold text-muted pe-3">Afternoon</td>
+                                    @for (int i = 0; i < 7; i++) {
+                                        <td><input asp-for="Input.AfternoonAvailability[i]" type="checkbox" class="form-check-input border-secondary" /></td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td class="text-end fw-bold text-muted pe-3">Evening</td>
+                                    @for (int i = 0; i < 7; i++) {
+                                        <td><input asp-for="Input.EveningAvailability[i]" type="checkbox" class="form-check-input border-secondary" /></td>
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm bg-light">
+                <div class="card-body">
+                    <h5 class="card-title mb-3 border-bottom pb-2 text-uppercase fw-bold small text-muted">Email preferences</h5>
+                    <div class="form-check mb-2">
+                        <input asp-for="Input.NotifyInApp" class="form-check-input" />
+                        <label class="form-check-label">In-app notifications</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input asp-for="Input.NotifyMatchAlerts" class="form-check-input" />
+                        <label class="form-check-label">Email — match alerts</label>
+                    </div>
+                    <div class="form-check">
+                        <input asp-for="Input.NotifySms" class="form-check-input" />
+                        <label class="form-check-label">SMS / text alerts</label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

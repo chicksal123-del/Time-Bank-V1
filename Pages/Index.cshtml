@@ -1,0 +1,112 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome to ACC";
+}
+
+<div class="row g-4 justify-content-center mt-2">
+    <div class="col-md-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">ACC — Alachua Community Collective</h5>
+            </div>
+            <div class="card-body p-4">
+                <h3 class="card-title mb-1">Sign in to your account</h3>
+                <p class="text-muted mb-4">Welcome back to the ACC time bank</p>
+
+                <form method="post" asp-page-handler="Login">
+                    <div class="mb-3">
+                        <label asp-for="LoginInput.Email" class="form-label fw-bold">Email address <span class="text-danger">*</span></label>
+                        <input asp-for="LoginInput.Email" class="form-control" placeholder="you@example.com" />
+                        <span asp-validation-for="LoginInput.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LoginInput.Password" class="form-label fw-bold">Password <span class="text-danger">*</span></label>
+                        <input asp-for="LoginInput.Password" type="password" class="form-control" placeholder="••••••••" />
+                        <span asp-validation-for="LoginInput.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input asp-for="LoginInput.RememberMe" class="form-check-input" />
+                            <label asp-for="LoginInput.RememberMe" class="form-check-label">Remember me for 30 days</label>
+                        </div>
+                        <a href="#" class="text-success text-decoration-none small">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mb-3 py-2">Sign in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">ACC — Alachua Community Collective</h5>
+            </div>
+            <div class="card-body p-4">
+                <h3 class="card-title mb-1">Create your account</h3>
+                <p class="text-muted mb-4">Join the ACC community time bank</p>
+
+                <form method="post" asp-page-handler="Register">
+                    <h6 class="text-uppercase text-muted fw-bold small mb-3 border-bottom pb-2">Basic information</h6>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.FirstName" class="form-label fw-bold small">First name <span class="text-danger">*</span></label>
+                            <input asp-for="RegisterInput.FirstName" class="form-control" placeholder="First" />
+                            <span asp-validation-for="RegisterInput.FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.LastName" class="form-label fw-bold small">Last name <span class="text-danger">*</span></label>
+                            <input asp-for="RegisterInput.LastName" class="form-control" placeholder="Last" />
+                            <span asp-validation-for="RegisterInput.LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.Email" class="form-label fw-bold small">Email address <span class="text-danger">*</span></label>
+                            <input asp-for="RegisterInput.Email" class="form-control" placeholder="you@example.com" />
+                            <span asp-validation-for="RegisterInput.Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.Phone" class="form-label fw-bold small">Phone number</label>
+                            <input asp-for="RegisterInput.Phone" class="form-control" placeholder="(352) 555-0100" />
+                        </div>
+                    </div>
+
+                    <h6 class="text-uppercase text-muted fw-bold small mb-3 border-bottom pb-2">Account setup</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.AccountType" class="form-label fw-bold small">Account type <span class="text-danger">*</span></label>
+                            <select asp-for="RegisterInput.AccountType" class="form-select">
+                                <option value="Member">Individual Member</option>
+                                <option value="Organization">Organization</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="RegisterInput.Password" class="form-label fw-bold small">Password <span class="text-danger">*</span></label>
+                            <input asp-for="RegisterInput.Password" type="password" class="form-control" placeholder="Create a strong password" />
+                            <span asp-validation-for="RegisterInput.Password" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-uppercase text-muted fw-bold small mb-3 border-bottom pb-2">Additional options</h6>
+                    <div class="mb-2 form-check">
+                        <input asp-for="RegisterInput.IsGuardian" class="form-check-input" />
+                        <label asp-for="RegisterInput.IsGuardian" class="form-check-label small">This is a guardian account (managing account for a minor, age 13+)</label>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input asp-for="RegisterInput.AgreeToTerms" class="form-check-input" />
+                        <label asp-for="RegisterInput.AgreeToTerms" class="form-check-label small">I agree to the community guidelines and privacy policy <span class="text-danger">*</span></label>
+                        <span asp-validation-for="RegisterInput.AgreeToTerms" class="text-danger small d-block"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2">Create account &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

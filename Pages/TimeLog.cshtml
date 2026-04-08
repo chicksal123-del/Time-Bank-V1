@@ -1,0 +1,94 @@
+﻿@page
+@model Time_Bank_V1.Pages.TimeLogModel
+@{
+    ViewData["Title"] = "Log Hours";
+}
+
+<div class="mb-4">
+    <h2>Log completed service</h2>
+    <p class="text-muted">Record hours for a completed service exchange</p>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card shadow-sm bg-light">
+            <div class="card-body">
+                <form method="post">
+                    <h5 class="mb-3 border-bottom pb-2">Step 1 &mdash; Link to a match</h5>
+                    <div class="mb-4">
+                        <label asp-for="LogEntry.MatchId" class="form-label fw-bold">Select related match or service <span class="text-danger">*</span></label>
+                        <select asp-for="LogEntry.MatchId" class="form-select">
+                            <option value="">Select a match...</option>
+                            <option value="4421">Grocery run &mdash; match #4421 (Apr 1)</option>
+                            <option value="4398">Tech help &mdash; match #4398 (Mar 28)</option>
+                        </select>
+                        <div class="form-text">Can't find your match? <a href="#" class="text-success">Enter manually</a></div>
+                    </div>
+
+                    <h5 class="mb-3 border-bottom pb-2">Step 2 &mdash; Log hours</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="LogEntry.Hours" class="form-label fw-bold">Hours provided <span class="text-danger">*</span></label>
+                            <input asp-for="LogEntry.Hours" type="number" step="0.25" class="form-control" placeholder="e.g. 2.5" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="LogEntry.TransactionType" class="form-label fw-bold">Transaction type <span class="text-danger">*</span></label>
+                            <select asp-for="LogEntry.TransactionType" class="form-select">
+                                <option value="Earned">Earned</option>
+                                <option value="Spent">Spent</option>
+                                <option value="Donated">Donated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LogEntry.ServiceDate" class="form-label fw-bold">Service date</label>
+                        <input asp-for="LogEntry.ServiceDate" type="date" class="form-control" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="LogEntry.Notes" class="form-label fw-bold">Notes (optional)</label>
+                        <textarea asp-for="LogEntry.Notes" class="form-control" rows="3" placeholder="Any notes about the completed service..."></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Submit log entry</button>
+                        <button type="button" class="btn btn-outline-secondary">Save as draft</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <h5 class="mb-3">Recent hour entries</h5>
+        <div class="card shadow-sm mb-4">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0">Lawn mowing &mdash; GCO</h6>
+                        <small class="text-muted">Apr 1, 2026 &middot; Earned</small>
+                    </div>
+                    <div class="text-end">
+                        <span class="text-success fw-bold">+2 hrs</span><br />
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    </div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0">Tax assistance &mdash; AARP</h6>
+                        <small class="text-muted">Mar 28, 2026 &middot; Earned</small>
+                    </div>
+                    <div class="text-end">
+                        <span class="text-success fw-bold">+3 hrs</span><br />
+                        <span class="badge bg-success">Confirmed</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="alert alert-success shadow-sm" role="alert" style="background-color: #E1F5EE; border-color: #5DCAA5; color: #085041;">
+            <strong>How confirmation works:</strong> After you log hours, the other party confirms. Once confirmed, hours are posted to your balance.
+        </div>
+    </div>
+</div>
